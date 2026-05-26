@@ -56,6 +56,12 @@ public abstract class ProductEntity implements Serializable, SaleableItem {
         return Objects.equals(id, that.id) && Objects.equals(productId, that.productId);
     }
 
+    // This allows Thymeleaf to access "${product.productType}"
+    // It returns the name of the Java class (e.g., "BookEntity")
+    public String getProductType() {
+        return this.getClass().getSimpleName();
+    }
+
     @Override
     public int hashCode() {
         return Objects.hash(id, productId);
